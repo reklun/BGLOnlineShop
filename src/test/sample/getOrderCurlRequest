@@ -1,0 +1,9 @@
+curl -X POST http://localhost:8080/api/orders \
+-H "Content-Type: application/json" \
+-d '{
+    "items": [
+        {"productCode": "CE", "quantity": 10},
+        {"productCode": "HM", "quantity": 14},
+        {"productCode": "SS", "quantity": 3}
+    ]
+}'
