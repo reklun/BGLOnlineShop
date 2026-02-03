@@ -69,6 +69,15 @@ class BglApplicationTests {
     }
 
     @Test
+    void testPostOrderMissingProductCode() {
+        Order order = new Order();
+        List<OrderItem> items = new ArrayList<>();
+        order.setItems(items);
+        ResponseEntity<?> response = apiController.placeOrder(order);
+        assert response.getStatusCode() == HttpStatus.BAD_REQUEST;
+    }
+
+    @Test
     void testPostOrderOKOrder() {
         double expected = 156.6d;
         Order order = new Order();

@@ -6,11 +6,20 @@
 
 package com.bgl.online.shop.bgl.dataObjects;
 
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
+
 /**
  * Order Items representing multiple items in a single order.
  */
 public class OrderItem {
+
+    @NotNull(message = "Product code must not be null")
+    @Size(min = 1, message = "Name must not be empty")
     private String productCode;
+
+    @NotNull(message = "Quantity must not be null")
+    @Size(min = 1, message = "Quantity must not be empty")
     private int quantity;
 
     /**

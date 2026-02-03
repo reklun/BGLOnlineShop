@@ -11,11 +11,14 @@ import com.bgl.online.shop.bgl.dataObjects.OrderSummary;
 import com.bgl.online.shop.bgl.managers.PackageManager;
 import com.bgl.online.shop.bgl.managers.ProductManager;
 import io.micrometer.common.util.StringUtils;
+import jakarta.validation.Valid;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.MethodArgumentNotValidException;
+import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -68,7 +71,7 @@ public class APIController {
      * @return JSON of order summary (not null)
      */
     @PostMapping("/orders")
-    public ResponseEntity<?> placeOrder(@RequestBody Order order) {
+    public ResponseEntity<?> placeOrder(@Valid @RequestBody Order order) {
         logger.info("Incoming request on placeOrder parameter order = {}", order);
         if (order == null || order.getItems().isEmpty()) {
             return ResponseEntity.status(HttpStatus.BAD_REQUEST).body("Error: 'order' cannot be an empty ");

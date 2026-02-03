@@ -5,6 +5,7 @@
  */
 package com.bgl.online.shop.bgl.dataObjects;
 
+import jakarta.validation.constraints.Size;
 import org.jspecify.annotations.NonNull;
 
 import java.util.ArrayList;
@@ -15,6 +16,7 @@ import java.util.List;
  */
 public class Order {
     @NonNull
+    @Size(min = 1, message = "Order must not be empty")
     private List<OrderItem> items = new ArrayList<>();
 
     /**
